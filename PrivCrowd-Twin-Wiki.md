@@ -47,13 +47,13 @@ This project aims to implement a **crowd management system capable of real-time 
 
 ```
 Level 1 (Identifiable Personal Information Level)
-: 모든 정보 포함 (전화번호, IMSI 등)
+: Includes all information, such as phone numbers and IMSI values.
 
 Level 2 (Partially Masked Personal Information Level)
-: 전화번호 일부 마스킹(010-****-5432), IMSI 삭제, 나이 그룹화
+: Partially masks phone numbers (e.g., 010-****-5432), removes IMSI values, and groups ages into categories.
 
 Level 3 (Fully Masked Personal Information Level)
-: 전화번호/IMSI 완전 삭제, 나이대 광범위 일반화(Youth, Senior 등)
+: Completely removes phone numbers and IMSI values and broadly generalizes age groups (e.g., Youth and Senior).
 ```
 
 ---
