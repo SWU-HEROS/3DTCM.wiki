@@ -1,49 +1,49 @@
-# 1. 프로젝트 개요
+# 1. Project Overview
 
-## 1.1 서론
+## 1.1 Introduction
 
-**PrivCrowd Twin**은 3D 디지털 트윈 기반 인파 관리 및 혼잡도 예측 시스템입니다.
-실세계 지하철 승객 데이터를 학습하여 미래 혼잡도를 예측하고, 이를 Unity 기반 3D 환경에서 시각화하며, 동시에 개인정보 비식별화를 수행하는 통합 분석 플랫폼입니다.
+**PrivCrowd Twin** is a crowd management and congestion forecasting system based on a 3D digital twin.
+It is an integrated analytics platform that learns from real-world subway passenger data to forecast future congestion, visualizes the results in a Unity-based 3D environment, and simultaneously performs personal data de-identification.
 
-본 프로젝트는 AI 예측 모델, FastAPI 백엔드, MongoDB 데이터베이스, Unity 시뮬레이션 엔진을 결합하여 **실시간 정책 시뮬레이션이 가능한 군중 관리 시스템**을 구현하는 것을 목표로 합니다.
+This project aims to implement a **crowd management system capable of real-time policy simulation** by integrating an AI forecasting model, a FastAPI backend, a MongoDB database, and the Unity simulation engine.
 
-### 목표
+### Objectives
 
-* 실세계 데이터 기반 미래 인파 예측
-* 3D 디지털 트윈 환경에서 혼잡도 시각화
-* 개인정보 보호를 고려한 안전한 데이터 처리
-* 위험 상황 대응 정책(무정차 등) 시뮬레이션
+* Forecast future crowd levels based on real-world data
+* Visualize congestion in a 3D digital twin environment
+* Process data securely with privacy protection considerations
+* Simulate risk-response policies, such as station-skipping operations
 
-### 개발 환경
+### Development Environment
 
 * **Unity 2022.3.28f1 LTS**
 * **Python 3.10.7**
 * FastAPI
 * MongoDB
-* Prophet (시계열 예측 모델)
+* Prophet (time-series forecasting model)
 
 ---
 
-## 1.2 주요 특징
+## 1.2 Key Features
 
-### 1) Prophet 기반 시계열 예측 모델
+### 1) Prophet-Based Time-Series Forecasting Model
 
-* 2022~2024년 지하철 승·하차 데이터 학습
-* 요일, 월, 시간, 이벤트 여부(예: 할로윈) 반영
-* 교차 검증을 통한 모델 성능 검증
-* 예측 결과 DB 저장 후 Unity 반영
-
----
-
-### 2) 실시간 API + DB 연동 구조
-
-* FastAPI 서버를 통한 예측 요청 처리
-* MongoDB에 예측 인원수 저장
-* Unity에서 DB 조회 후 군중 객체 생성
+* Trains on subway boarding and alighting data from 2022 to 2024
+* Incorporates the day of the week, month, time, and event status (e.g., Halloween)
+* Evaluates model performance through cross-validation
+* Stores forecasting results in the database and applies them in Unity
 
 ---
 
-### 3) 3단계 개인정보 비식별화 모델
+### 2) Real-Time API and Database Integration
+
+* Processes forecasting requests through the FastAPI server
+* Stores the predicted number of passengers in MongoDB
+* Creates crowd objects in Unity after retrieving data from the database
+
+---
+
+### 3) Three-Level Personal Data De-Identification Model
 
 ```
 Level 1 (Identifiable Personal Information Level)
@@ -58,11 +58,11 @@ Level 3 (Fully Masked Personal Information Level)
 
 ---
 
-# 2. 설치 및 실행 (Installation & Usage)
+# 2. Installation & Usage
 
-## 2.1 설치 방법 (Installation)
+## 2.1 Installation
 
-### 1) 저장소 클론 (Clone the Repository)
+### 1) Clone the Repository
 
 ```bash
 git clone https://github.com/SWU-HEROS/SWU_HEROS.git
@@ -71,17 +71,17 @@ cd SWU_HEROS
 
 ---
 
-### 2) 개발 환경 요구사항
+### 2) Development Environment Requirements
 
 #### Unity
 
-* Unity 2022.3.28f1 LTS 버전 필요
-  Unity Hub에서 해당 버전을 설치한 후 프로젝트를 열어야 합니다.
+* Unity 2022.3.28f1 LTS is required.
+  Install this version through Unity Hub, and then open the project.
 
 #### Python
 
-* Python 3.9 ~ 3.11 권장
-* Python 버전 확인:
+* Python 3.9–3.11 is recommended.
+* Check the Python version:
 
 ```bash
 python --version
@@ -89,11 +89,11 @@ python --version
 
 ---
 
-### 3) Python 의존성 설치 (Backend Dependencies)
+### 3) Install Python Dependencies (Backend Dependencies)
 
-각 백엔드 모듈 디렉토리에서 `requirements.txt`를 통해 패키지를 설치합니다.
+Install the required packages using `requirements.txt` in each backend module directory.
 
-#### dataGenerator 의존성 설치
+#### Install dataGenerator Dependencies
 
 ```bash
 cd dataGenerator
@@ -101,7 +101,7 @@ pip install -r requirements.txt
 cd ..
 ```
 
-#### predictAPI 의존성 설치
+#### Install predictAPI Dependencies
 
 ```bash
 cd predictAPI
@@ -109,9 +109,9 @@ pip install -r requirements.txt
 cd ..
 ```
 
-가상환경 사용을 권장합니다.
+The use of a virtual environment is recommended.
 
-가상환경 생성:
+Create a virtual environment:
 
 ```bash
 python -m venv venv
@@ -129,38 +129,38 @@ macOS / Linux:
 source venv/bin/activate
 ```
 
-이후 각 폴더에서 `pip install -r requirements.txt` 실행합니다.
+Then run `pip install -r requirements.txt` in each directory.
 
 ---
 
-## 2.2 사용 방법 (Usage)
+## 2.2 Usage
 
-### 1) 데이터베이스 설정
+### 1) Configure the Database
 
-* MongoDB 서버 실행
-* 수집된 지하철 승·하차 데이터를 MongoDB에 import
-* DB 연결 정보는 각 백엔드 모듈 설정 파일에서 확인 가능
+* Start the MongoDB server
+* Import the collected subway boarding and alighting data into MongoDB
+* Check the configuration files of each backend module for database connection information
 
 ---
 
-### 2) 백엔드 서버 실행
+### 2) Run the Backend Server
 
-`predictAPI` 디렉토리에서 FastAPI 서버 실행:
+Run the FastAPI server from the `predictAPI` directory:
 
 ```bash
 cd predictAPI
 uvicorn main:app --reload
 ```
 
-서버 실행 후 예측 및 비식별화 API가 활성화됩니다.
+After the server starts, the forecasting and de-identification APIs are enabled.
 
-기본 접속 주소:
+Default access address:
 
 ```
 http://127.0.0.1:8000
 ```
 
-API 문서:
+API documentation:
 
 ```
 http://127.0.0.1:8000/docs
@@ -168,86 +168,85 @@ http://127.0.0.1:8000/docs
 
 ---
 
-### 3) Unity 시뮬레이션 실행
+### 3) Run the Unity Simulation
 
-1. Unity Hub에서 프로젝트 열기
-2. 'Partial Masking' 또는 'Full Masking' 선택
-3. Simulation 버튼 클릭
-4. 무정차 옵션 선택 후 시뮬레이션 결과 확인
+1. Open the project in Unity Hub
+2. Select 'Partial Masking' or 'Full Masking'
+3. Click the Simulation button
+4. Select the station-skipping option and review the simulation results
 
-Unity는 MongoDB에 저장된 예측 인원 데이터를 조회하여 군중 객체를 생성합니다.
-
----
-
-### 4) 결과 확인
-
-* 디지털 트윈 화면에서 1m² 단위 셀별 색상 변화 확인
-* 셀 내 인원 수에 따라 혼잡도 시각화
-* 위험 임계값 초과 시 정책 로직(무정차) 발동
-* 시뮬레이션 종료 후 확인 가능 항목:
-
-  * 총 소요 시간
-  * 무정차 통과 횟수
-  * 위험 발생 통계
+Unity retrieves the predicted passenger-count data stored in MongoDB and creates crowd objects accordingly.
 
 ---
 
-# 3.3 데이터 흐름 구조
+### 4) Review the Results
 
-1. 지하철 데이터 수집
-2. Prophet 모델 학습
-3. 예측 인원 DB 저장
-4. Unity에서 인원 수 조회
-5. 아바타 생성 및 이동
-6. 셀 밀집도 계산 및 위험도 시각화
-7. 정책(무정차) 적용 및 리포트 출력
+* Observe color changes for each 1 m² cell in the digital twin view
+* Visualize congestion according to the number of people within each cell
+* Trigger the policy logic for station-skipping operations when the risk threshold is exceeded
+* Review the following information after the simulation ends:
 
----
-
-# 4. 기여하기
-
-## 4.1 버그 보고 및 기능 제안
-
-GitHub Repository의 **Issues 탭**을 이용해 주세요.
+  * Total elapsed time
+  * Number of station-skipping operations
+  * Risk occurrence statistics
 
 ---
 
-## 4.2 코드 기여 방법
+# 3.3 Data Flow Architecture
 
-1. Repository Fork
-2. 새 브랜치 생성
+1. Collect subway data
+2. Train the Prophet model
+3. Store the predicted passenger count in the database
+4. Retrieve the passenger count in Unity
+5. Generate and move avatars
+6. Calculate cell density and visualize risk levels
+7. Apply the policy for station-skipping operations and generate a report
+
+---
+
+# 4. Contributing
+
+## 4.1 Reporting Bugs and Suggesting Features
+
+Please use the **Issues tab** in the GitHub repository.
+
+---
+
+## 4.2 Contributing Code
+
+1. Fork the repository
+2. Create a new branch
 
 ```
 feature/new-feature
 bugfix/issue-id
 ```
 
-3. 변경 사항 커밋 및 Push
-4. Pull Request 생성
+3. Commit and push the changes
+4. Create a Pull Request
 
 ---
 
-# 5. 부록 및 라이선스
+# 5. Appendix and License
 
-## 5.1 문의
+## 5.1 Contact
 
 Repository: SWU-HEROS/SWU_HEROS
 
-관리자: HEROS 팀
+Maintainer: HEROS Team
 
 ---
 
-## 5.2 프로젝트 현황
+## 5.2 Project Status
 
-* 현재 버전: v1.0.0
-* 최종 업데이트: 2025.09
-
----
-
-## 5.3 라이선스
-
-본 프로젝트는 **MIT License**에 따라 배포됩니다.
-자세한 내용은 루트 디렉터리의 LICENSE 파일을 참조하십시오.
+* Current version: v1.0.0
+* Last updated: 2025.09
 
 ---
 
+## 5.3 License
+
+This project is distributed under the **MIT License**.
+For more information, refer to the LICENSE file in the root directory.
+
+---
