@@ -231,7 +231,7 @@ bugfix/issue-id
 
 ## 5.1 Contact
 
-Repository: SWU-HEROS/SWU_HEROS
+Repository: SWU-HEROS/3DTCM
 
 Maintainer: HEROS Team
 
